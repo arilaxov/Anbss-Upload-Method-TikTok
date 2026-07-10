@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anbss Upload Method - TikTok</title>
+  <link rel="stylesheet" href="fonts/manrope.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="shell" aria-label="anbss">
+    <div class="background-glow background-glow--top"></div>
+    <div class="background-glow background-glow--side"></div>
+    <div class="noise"></div>
+
+    <header class="hero">
+      <a class="brand" href="https://www.tiktok.com/@a.nbss?_r=1&_t=ZS-97syKSlbLpQ" target="_blank" rel="noreferrer" aria-label="Open a.nbss" title="a.nbss">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span>anbss</span>
+      </a>
+      <div class="server-pill" id="serverPill">
+        <span class="server-dot" id="serverDot"></span>
+        <span id="serverText">checking</span>
+        <span class="version-tag" id="versionTag">v…</span>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p class="method-label">Upload method</p>
+      <h1>Ready to upload</h1>
+      <p class="free-badge">made by @a.nbss</p>
+    </section>
+
+    <section class="big-toggle-card" aria-label="Extension power switch">
+      <label class="big-switch" aria-label="Enable midx">
+        <input id="enabledToggle" type="checkbox" checked />
+        <span class="big-switch-ui">
+          <span class="switch-orb">
+            <span class="logo-dot logo-dot--inside" aria-hidden="true"></span>
+          </span>
+        </span>
+      </label>
+      <span class="toggle-note" id="toggleNote">Upload Method is active</span>
+    </section>
+
+    <section class="mini-guide" aria-label="Quick instruction">
+      <div class="mini-step">
+        <b>01</b>
+        <span>Turn method on</span>
+      </div>
+      <div class="mini-arrow" aria-hidden="true">→</div>
+      <div class="mini-step">
+        <b>02</b>
+        <span>Open TikTok Studio</span>
+      </div>
+      <div class="mini-arrow" aria-hidden="true">→</div>
+      <button class="mini-step mini-step--tips" id="tipsStep" type="button" aria-expanded="false" aria-controls="tipsPopover">
+        <b>03</b>
+        <span>Upload video as usual</span>
+      </button>
+      <div class="tips-popover" id="tipsPopover" hidden>
+        <strong>How to post</strong>
+        <ul>
+          <li>Use desktop TikTok upload only.</li>
+          <li>Do not add TikTok music or linked songs.</li>
+          <li>Do not crop, preview, edit, or add effects in TikTok.</li>
+          <li>Disable VPN while uploading if quality drops.</li>
+        </ul>
+      </div>
+    </section>
+
+    <a class="primary-button" id="openUpload" href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noreferrer">
+      <span>Open TikTok Studio</span>
+      <em>↗</em>
+    </a>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
