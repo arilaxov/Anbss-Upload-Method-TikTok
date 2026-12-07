@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Авто-субтитры · ARILAX TOOLS</title>
+  <link rel="icon" href="icons/icon-32.png" />
+  <link rel="stylesheet" href="fonts/manrope.css" />
+  <link rel="stylesheet" href="ui/theme.css" />
+  <link rel="stylesheet" href="ui/subtitles.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="bar enter">
+    <span class="brand"><span class="orb" aria-hidden="true"></span>ARILAX TOOLS</span>
+    <span class="bar-sep" aria-hidden="true"></span>
+    <h1 class="bar-title">Авто-субтитры</h1>
+    <div class="bar-end">
+      <span class="chip" id="engineChip"><span class="dot"></span><span id="engineText">…</span></span>
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="Настройки распознавания" title="Настройки">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="studio">
+    <section class="stage glass enter" id="stage" aria-label="Видео">
+      <label class="drop" id="drop">
+        <input class="sr-only" id="fileInput" type="file" accept="video/*,audio/*,.mov,.mkv,.m4a" />
+        <span class="drop-orb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        </span>
+        <strong>Перетащи видео сюда</strong>
+        <small>или нажми, чтобы выбрать файл · MP4, MOV, WebM, MP3, WAV</small>
+      </label>
+
+      <div class="player" id="player" hidden>
+        <div class="video-box">
+          <div class="video-wrap">
+            <video id="video" controls playsinline preload="metadata"></video>
+            <div class="overlay" aria-hidden="true"><span id="overlayText"></span></div>
+          </div>
+        </div>
+        <div class="file-row">
+          <span class="file-name" id="fileName"></span>
+          <span class="chip" id="fileMeta">—</span>
+          <button class="btn btn--sm" id="replaceBtn" type="button">Заменить</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel glass enter" aria-labelledby="panelTitle">
+      <div class="panel-head">
+        <h2 id="panelTitle">Субтитры</h2>
+        <span class="chip" id="countChip" hidden></span>
+      </div>
+
+      <div class="options">
+        <div class="field">
+          <label class="label" for="language">Язык речи</label>
+          <select class="select" id="language">
+            <option value="auto">Определить автоматически</option>
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+            <option value="uk">Українська</option>
+            <option value="kk">Қазақша</option>
+            <option value="be">Беларуская</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="fr">Français</option>
+            <option value="it">Italiano</option>
+            <option value="pt">Português</option>
+            <option value="pl">Polski</option>
+            <option value="tr">Türkçe</option>
+          </select>
+        </div>
+
+        <fieldset class="field">
+          <legend class="label">Длина субтитра</legend>
+          <div class="segmented">
+            <label><input type="radio" name="style" value="word" /><span>1 слово</span></label>
+            <label><input type="radio" name="style" value="short" /><span>2–3 слова</span></label>
+            <label><input type="radio" name="style" value="phrase" /><span>Фраза</span></label>
+            <label><input type="radio" name="style" value="line" /><span>Строка</span></label>
+          </div>
+        </fieldset>
+
+        <div class="toggles">
+          <label class="switch"><span>Капсом</span><input type="checkbox" id="caps" /><span class="switch-ui"></span></label>
+          <label class="switch"><span>Без знаков препинания</span><input type="checkbox" id="noPunct" /><span class="switch-ui"></span></label>
+        </div>
+      </div>
+
+      <button class="btn btn--primary btn--lg run" id="runBtn" type="button" disabled>Создать субтитры</button>
+
+      <div class="progress" id="progress" hidden>
+        <div class="progress-row">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="progressText" role="status">Извлекаю звук…</span>
+          <button class="btn btn--sm" id="cancelBtn" type="button">Отмена</button>
+        </div>
+        <div class="meter"><i id="progressBar"></i></div>
+      </div>
+
+      <p class="notice" id="notice" role="alert" hidden></p>
+
+      <ol class="captions" id="captions" aria-label="Список субтитров"></ol>
+      <p class="empty" id="empty">Тут появятся субтитры. Загрузи видео и нажми «Создать субтитры».</p>
+
+      <div class="export" id="export" hidden>
+        <button class="btn btn--primary" type="button" data-export="srt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>
+          SRT
+        </button>
+        <button class="btn" type="button" data-export="vtt">VTT</button>
+        <button class="btn" type="button" data-export="txt">TXT</button>
+        <button class="btn" type="button" id="copyBtn">Копировать</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="sheet glass" id="settings" aria-labelledby="settingsTitle">
+    <form method="dialog" class="sheet-body" id="settingsForm">
+      <header class="sheet-head">
+        <h2 id="settingsTitle">Распознавание речи</h2>
+        <button class="icon-btn" type="submit" value="cancel" formnovalidate aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+
+      <fieldset class="field">
+        <legend class="label">Сервис</legend>
+        <div class="segmented">
+          <label><input type="radio" name="provider" value="groq" /><span>Groq</span></label>
+          <label><input type="radio" name="provider" value="openai" /><span>OpenAI</span></label>
+        </div>
+        <small class="hint" id="providerNote"></small>
+      </fieldset>
+
+      <div class="field">
+        <label class="label" for="apiKey">API-ключ</label>
+        <div class="key-row">
+          <input class="input" id="apiKey" type="password" autocomplete="off" spellcheck="false" />
+          <button class="icon-btn" id="toggleKey" type="button" aria-label="Показать ключ" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <small class="hint">Ключ хранится только в этом браузере. <a id="keyLink" href="https://console.groq.com/keys" target="_blank" rel="noreferrer">Получить ключ ↗</a></small>
+      </div>
+
+      <footer class="sheet-foot">
+        <button class="btn btn--primary" type="submit" value="save">Сохранить</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script type="module" src="subtitles.js"></script>
+</body>
+</html>
